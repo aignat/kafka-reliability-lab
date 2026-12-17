@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: kafka-reliability-lab
+  cloud:
+    function:
+      definition: processOrder
+    stream:
+      bindings:
+        processOrder-in-0:
+          destination: orders
+          group: kafka-reliability-lab
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
+          auto-create-topics: false
+        bindings:
+          processOrder-in-0:
+            consumer:
+              configuration:
+                key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
